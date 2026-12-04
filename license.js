@@ -595,6 +595,38 @@
     } catch (e) { toast(e.message === 'denied' ? '❌ اجازت نہیں — دوبارہ لاگ اِن کریں' : '⚠️ سرور سے رابطہ نہیں ہو سکا'); }
   }
 
+  // ---------- ⏰ AB0412FR070 (مالک کا حکم — سب ایپس ایک جیسی، سبزی منڈی #380 والا اصول): ایپ کھلتے ہی یاد دہانی، صرف مالک کو ----------
+  // آزمائش: روز ایک بار؛ سبسکرپشن: 15 سے 8 دن — اسی تاریخ پر ایک بار، 7 دن یا کم — روز ایک بار؛ ختم ہو جائے تو روز ایک بار؛ ہمیشہ والی پر کبھی نہیں
+  function remind() {
+    try {
+      const H = host(); if (!H || !H.isOwner || !H.isOwner() || !H.onHome()) return;
+      if (document.getElementById('abRem070') || document.getElementById('modalBox') && document.getElementById('modalBox').offsetParent) return;
+      const s = status(); if (s.paid && s.forever) return;
+      if (s.paid && s.days > 15) return;
+      let R = {}; try { R = JSON.parse(localStorage.getItem('ab_remind') || '{}') || {}; } catch (e) {}
+      const today = new Date().toISOString().slice(0, 10);
+      if (s.paid && s.ok && s.days > 7) { if (R.once === s.exp) return; R.once = s.exp; } else { if (R.day === today) return; R.day = today; }
+      try { localStorage.setItem('ab_remind', JSON.stringify(R)); } catch (e) {}
+      const red = !s.ok || s.days <= 3, c = red ? '#b91c1c' : '#b45309';
+      const head = !s.ok ? (paidExp() ? '⛔ آپ کی سبسکرپشن ختم ہو چکی ہے' : '⛔ آپ کی 14 دن کی مفت آزمائش ختم ہو گئی ہے')
+        : s.paid ? (s.days <= 1 ? 'آج آپ کی سبسکرپشن کا آخری دن ہے' : `آپ کی سبسکرپشن <span class="num">${s.days}</span> دن میں ختم ہو رہی ہے`)
+        : `🎁 مفت آزمائش کے <span class="num">${s.days}</span> دن باقی ہیں`;
+      const body = !s.ok ? 'آپ کا سارا ریکارڈ محفوظ ہے اور دیکھ سکتے ہیں — نیا اندراج کھولنے کے لیے سبسکرپشن لیں۔'
+        : s.paid ? `ختم ہونے کی تاریخ: <b>${urDay(s.exp)}</b> — ابھی تجدید کر لیں تاکہ کام نہ رکے، باقی دن ضائع نہیں ہوں گے۔`
+        : `آزمائش ${urDay(s.exp)} کو ختم ہو گی — اس کے بعد نیا اندراج بند ہو جائے گا (ریکارڈ محفوظ رہے گا)۔ ابھی سبسکرپشن لے لیں۔`;
+      const ov = document.createElement('div'); ov.id = 'abRem070';
+      ov.style.cssText = 'position:fixed;inset:0;z-index:2147483500;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl';
+      ov.innerHTML = `<div style="background:#fff;border-radius:18px;max-width:380px;width:100%;padding:18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);border-top:6px solid ${c}">
+        <div style="font-size:40px;line-height:1.2">${!s.ok ? '⛔' : s.paid ? '⏰' : '🎁'}</div>
+        <div style="font-size:19px;font-weight:900;color:${c};margin:6px 0;line-height:1.9">${head}</div>
+        <div style="font-size:15px;color:#334155;line-height:2">${body}</div>
+        <div style="display:flex;gap:8px;margin-top:14px"><button class="btn gold" style="flex:1" data-r="go">📜 ${subOn() ? 'سبسکرپشن / کوڈ' : 'کوڈ لکھیں'}</button><button class="btn light" style="flex:1" data-r="x">بعد میں</button></div></div>`;
+      ov.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (ev.target === ov || b) { ov.remove(); if (b && b.dataset.r === 'go') openModal(); } });
+      document.body.appendChild(ov);
+    } catch (e) {}
+  }
+  setTimeout(function rt() { remind(); setTimeout(rt, 60000); }, 6000);
+
   window.AB_LIC = {
     pay, payCopy, payFile, paySend,
     prices, pAdd, pDel, pSave, on: subOn,

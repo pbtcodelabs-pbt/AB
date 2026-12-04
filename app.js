@@ -8,8 +8,8 @@
    ===================================================================== */
 (function(){
   'use strict';
-  const APP_VERSION = 'AB0412FR069'; window.APP_UPD_OLD = APP_VERSION;
-  const UPDATE_NOTE = '💬 رجسٹریشن اور پن والے صفحے پر «? Help Desk» + «📲 ایپ شیئر کریں»';
+  const APP_VERSION = 'AB0412FR070'; window.APP_UPD_OLD = APP_VERSION;
+  const UPDATE_NOTE = '⏰ سبسکرپشن / آزمائش ختم ہونے سے پہلے ایپ کھولتے ہی یاد دہانی (15 دن پر ایک بار، 7 دن سے کم روز)';
   const C = window.ABCalc;
   // ---------- اردو / عربی کی بورڈ کے ہندسے (۰۱۲… / ٠١٢…) لکھتے ہی 0-9 میں — ورنہ رقم، نمبر اور کوڈ نہیں پہچانے جاتے ----------
   document.addEventListener('input', e => {
@@ -1933,6 +1933,7 @@
     modal, closeModal, ask,
     setPhone(v){ DB.settings.phone = v; put('settings'); logIt('مالک کا موبائل نمبر: ' + v); },
     refreshHome(){ if(screen === 'home' && DB.settings.registered && me()) render(); },
+    isOwner(){ const u = me(); return !!u && u.role === 'owner'; }, onHome(){ return screen === 'home' && !!DB.settings.registered && !!me(); },   /* AB0412FR070: یاد دہانی صرف مالک کو، ہوم پر */
     setCloud(c){ DB.settings.cloud = c; put('settings'); },
     // کلاؤڈ کو بھیجنے والے ریکارڈ: [{c, k, u, d, rec}]
     records(){ const out = []; SYNCED.forEach(n => recs(n).forEach(x => { if(x.v && x.v.upd) out.push({ c: n, k: x.__k, u: x.v.upd, d: x.v.dev, rec: x.v }); })); return out; },
