@@ -620,8 +620,8 @@
         <div style="font-size:40px;line-height:1.2">${!s.ok ? '⛔' : s.paid ? '⏰' : '🎁'}</div>
         <div style="font-size:19px;font-weight:900;color:${c};margin:6px 0;line-height:1.9">${head}</div>
         <div style="font-size:15px;color:#334155;line-height:2">${body}</div>
-        <div style="display:flex;gap:8px;margin-top:14px"><button class="btn gold" style="flex:1" data-r="go">📜 ${subOn() ? 'سبسکرپشن / کوڈ' : 'کوڈ لکھیں'}</button><button class="btn light" style="flex:1" data-r="x">بعد میں</button></div></div>`;
-      ov.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (ev.target === ov || b) { ov.remove(); if (b && b.dataset.r === 'go') openModal(); } });
+        <div style="display:flex;gap:8px;margin-top:14px"><button class="btn gold" style="flex:1" data-r="go">📜 ${subOn() ? 'سبسکرپشن / کوڈ' : 'کوڈ لکھیں'}</button><button class="btn light" style="flex:1;border:1.5px solid #facc15" data-r="hd"><span class="pbthd-sos" style="background:#facc15;color:#111;border-radius:8px;padding:1px 7px;font-weight:900;font-family:Arial,sans-serif;white-space:nowrap;display:inline-block">? Help Desk</span></button><button class="btn light" style="flex:1" data-r="x">بعد میں</button></div></div>`;
+      ov.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (ev.target === ov || b) { ov.remove(); if (b && b.dataset.r === 'go') openModal(); if (b && b.dataset.r === 'hd') { try { App.helpDesk(); } catch (e) { try { PBTHelp.open({ app: 'AB' }); } catch (x) {} } } } });
       document.body.appendChild(ov);
     } catch (e) {}
   }
