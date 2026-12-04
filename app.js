@@ -8,8 +8,8 @@
    ===================================================================== */
 (function(){
   'use strict';
-  const APP_VERSION = 'AB0412FR070'; window.APP_UPD_OLD = APP_VERSION;
-  const UPDATE_NOTE = '⏰ سبسکرپشن / آزمائش ختم ہونے سے پہلے ایپ کھولتے ہی یاد دہانی (15 دن پر ایک بار، 7 دن سے کم روز)';
+  const APP_VERSION = 'AB0412FR071'; window.APP_UPD_OLD = APP_VERSION;
+  const UPDATE_NOTE = '🔔 پیکج ختم ہونے کی یاد دہانی میں اب پیلا «Help Desk» بٹن بھی — مدد / رہنمائی ایک ٹچ میں';
   const C = window.ABCalc;
   // ---------- اردو / عربی کی بورڈ کے ہندسے (۰۱۲… / ٠١٢…) لکھتے ہی 0-9 میں — ورنہ رقم، نمبر اور کوڈ نہیں پہچانے جاتے ----------
   document.addEventListener('input', e => {
