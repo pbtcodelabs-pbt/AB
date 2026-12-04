@@ -8,8 +8,8 @@
    ===================================================================== */
 (function(){
   'use strict';
-  const APP_VERSION = 'AB2611TH068'; window.APP_UPD_OLD = APP_VERSION;
-  const UPDATE_NOTE = '⏻ لاگ آؤٹ اب گول سرخ پاور بٹن سے — پہلے «Logout / Yes / Cancel» پوچھتا ہے (سب ایپس میں ایک جیسا)';
+  const APP_VERSION = 'AB0412FR069'; window.APP_UPD_OLD = APP_VERSION;
+  const UPDATE_NOTE = '💬 رجسٹریشن اور پن والے صفحے پر «? Help Desk» + «📲 ایپ شیئر کریں»';
   const C = window.ABCalc;
   // ---------- اردو / عربی کی بورڈ کے ہندسے (۰۱۲… / ٠١٢…) لکھتے ہی 0-9 میں — ورنہ رقم، نمبر اور کوڈ نہیں پہچانے جاتے ----------
   document.addEventListener('input', e => {
@@ -432,6 +432,12 @@
     const c = curTheme();
     return `<div class="themes"><span class="tl">🎨 رنگ:</span>${THEMES.map(t => `<button class="${c === t[0] ? 'on' : ''}" style="background:${t[2]}" title="${t[1]}" aria-label="${t[1]}" onclick="App.setTheme('${t[0]}')"></button>`).join('')}</div>`;
   }
+  /* AB0412FR069 (مالک کا حکم، 4 دسمبر 2026): رجسٹریشن اور پن (لاگ اِن) صفحے کے نیچے پیلا «? Help Desk» + «📲 ایپ شیئر کریں» (APK کا لنک) */
+  function gateHelp(){
+    return `<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px">
+      <button class="btn light" style="border-radius:999px;padding:8px 16px" onclick="App.helpDesk()"><span class="pbthd-sos" style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#fde047,#facc15);color:#111;border-radius:999px;padding:2px 9px;font:800 12px/1.35 Arial,sans-serif;box-shadow:0 2px 0 #ca8a04;white-space:nowrap;vertical-align:middle;direction:ltr">? Help Desk</span></button>
+      <button class="btn wa" style="border-radius:999px;padding:8px 16px" onclick="App.shareApp()">📲 ایپ شیئر کریں</button></div>`;
+  }
   function viewRegister(){
     return `<div class="gate">${themePicker()}
       <div class="gateForm"><div class="gt">🏪 اپنی آڑھت کی معلومات</div>
@@ -444,7 +450,7 @@
         </div>
         <div class="gm">کمیشن اور خرچے بعد میں «خرچے اور کمیشن» میں اپنی مرضی سے بدل سکتے ہیں۔</div>
         <button class="btn gold wide" onclick="App.register()">✅ شروع کریں</button>
-        ${window.AB_CLOUD ? '<button class="btn light wide" style="margin-top:8px" onclick="App.cloudJoinForm()">📲 ملازم ہیں یا دوسری ڈیوائس؟ پہلے سے موجود آڑھت سے جڑیں</button>' : ''}</div></div>`;
+        ${window.AB_CLOUD ? '<button class="btn light wide" style="margin-top:8px" onclick="App.cloudJoinForm()">📲 ملازم ہیں یا دوسری ڈیوائس؟ پہلے سے موجود آڑھت سے جڑیں</button>' : ''}${gateHelp()}</div></div>`;
   }
   function register(){
     const shop = $('rShop').value.trim(), owner = $('rOwner').value.trim(), phone = $('rPhone').value.trim();
@@ -459,7 +465,7 @@
   function viewPinGate(){
     return `<div class="gate">${themePicker()}<div class="gt" style="text-align:center">🔒 پن لکھیں</div>
       <div class="card"><div class="muted" style="text-align:center">مالک یا ملازم — اپنا پن لکھیں</div><div class="pinDots">${[...Array(Math.max(4, pinBuf.length)).keys()].map(i => `<i class="${pinBuf.length > i ? 'f' : ''}"></i>`).join('')}</div>
-      <div class="pinPad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k => `<button onclick="App.pinKey('${k}')">${k}</button>`).join('')}</div></div></div>`;
+      <div class="pinPad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k => `<button onclick="App.pinKey('${k}')">${k}</button>`).join('')}</div></div>${gateHelp()}</div>`;
   }
   function pinKey(k){
     if(k === '⌫') pinBuf = pinBuf.slice(0, -1);
